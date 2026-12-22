@@ -1,0 +1,102 @@
+
+
+/* Arima Madurai — Heading Font */
+@import "@fontsource/arima-madurai/400.css";
+@import "@fontsource/arima-madurai/500.css";
+@import "@fontsource/arima-madurai/700.css";
+@import "@fontsource/arima-madurai/800.css";
+
+/* Mulish — Body Font */
+@import "@fontsource/mulish/400.css";
+@import "@fontsource/mulish/500.css";
+@import "@fontsource/mulish/600.css";
+@import "@fontsource/mulish/700.css";
+@import "@fontsource/mulish/800.css";
+
+/* Tailwind CSS */
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-sage: #9CAF88;
+  --color-off-white: #F7F5EF;
+  --color-tomato: #E8412C;
+
+  --font-heading: "Arima Madurai", serif;
+  --font-body: "Mulish", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+
+  --background: #F7F5EF;
+  --foreground: #252B23;
+  --surface: #FFFDF7;
+  --primary: #E8412C;
+  --secondary: #9CAF88;
+  --muted: #596B4C;
+  --border: #D9DFD0;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #171C17;
+  --foreground: #F7F5EF;
+  --surface: #232B22;
+  --muted: #9CAF88;
+  --border: #394537;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Mulish", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Arima Madurai", serif;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: #9CAF88;
+  color: #252B23;
+}
+
+:focus-visible {
+  outline: 2px solid #E8412C;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
