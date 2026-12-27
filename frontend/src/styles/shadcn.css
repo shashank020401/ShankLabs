@@ -1,0 +1,59 @@
+
+/* ========================================
+   SHANKLABS — SHADCN TOKEN BRIDGE
+   ======================================== */
+
+:root {
+  --primary: var(--brand-primary);
+  --primary-foreground: var(--brand-black);
+
+  --secondary: var(--surface-elevated);
+  --secondary-foreground: var(--foreground);
+
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+
+  --popover: var(--surface);
+  --popover-foreground: var(--foreground);
+
+  --muted: var(--surface-elevated);
+  --muted-foreground: var(--foreground-muted);
+
+  --destructive: #f87171;
+  --destructive-foreground: #000000;
+
+  --input: var(--border);
+  --ring: var(--focus-ring);
+
+  --radius: 0.75rem;
+}
+
+:root.light {
+  --destructive: #b91c1c;
+  --destructive-foreground: #ffffff;
+}
+
+/* Tailwind CSS v4 — Semantic Utilities */
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
