@@ -1,0 +1,33 @@
+
+import type { Metadata } from "next";
+
+import "@/config/fonts";
+import "./globals.css";
+
+import { AppProviders } from "@/providers/app-providers";
+
+export const metadata: Metadata = {
+  title: {
+    default: "ShankLabs",
+    template: "%s | ShankLabs",
+  },
+  description:
+    "A digital ecosystem for developers, creators, and learners. Explore projects, discover resources, and build your skills.",
+  applicationName: "ShankLabs",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body className="antialiased">
+        <AppProviders>
+          {children}
+        </AppProviders>
+      </body>
+    </html>
+  );
+}

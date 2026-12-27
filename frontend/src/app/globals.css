@@ -1,0 +1,121 @@
+
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ========================================
+   SHANKLABS — TAILWIND THEME
+   ======================================== */
+
+@theme inline {
+  /* Typography */
+
+  --font-heading: var(--font-arima-madurai);
+  --font-sans: var(--font-mulish);
+
+  /* Brand Colors */
+
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-highlight: var(--brand-highlight);
+  --color-brand-black: var(--brand-black);
+
+  /* Semantic Colors */
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-border: var(--border);
+
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-text: var(--accent-text);
+  --color-focus-ring: var(--focus-ring);
+
+  /* Animation Easing */
+
+  --ease-shank: var(--ease-premium);
+}
+
+/* Custom Transition Duration Utilities */
+
+@utility duration-fast {
+  transition-duration: var(--duration-fast);
+}
+
+@utility duration-normal {
+  transition-duration: var(--duration-normal);
+}
+
+@utility duration-slow {
+  transition-duration: var(--duration-slow);
+}
+
+@utility duration-enter {
+  transition-duration: var(--duration-enter);
+}
+
+/* ========================================
+   BASE STYLES
+   ======================================== */
+
+html {
+  min-height: 100%;
+  color-scheme: dark;
+}
+
+html.light {
+  color-scheme: light;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-mulish), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-arima-madurai), serif;
+}
+
+/* Text Selection */
+
+::selection {
+  background: var(--brand-primary);
+  color: var(--brand-black);
+}
+
+/* Keyboard Accessibility */
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+    --duration-enter: 0ms;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

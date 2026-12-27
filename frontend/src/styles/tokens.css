@@ -1,0 +1,19 @@
+/* ========================================
+   SHANKLABS — DESIGN TOKENS
+   ======================================== */
+
+:root {
+  /* Typography */
+
+  --font-arima-madurai: "Arima Madurai";
+  --font-mulish: "Mulish Variable";
+
+  /* Brand Colors */
+
+  --brand-primary: #ccff00;
+  --brand-secondary: #dfff00;
+  --brand-highlight: #ffff00;
+  --brand-black: #000000;
+
+  /* Remaining tokens stay unchanged */
+}
