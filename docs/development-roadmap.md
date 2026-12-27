@@ -19,7 +19,7 @@ accessibility, performance, and code quality standards.
 - [x] Configure dark and light themes
 - [x] Create project documentation
 - [x] Initialize root Git repository
-- [ ] Make first GitHub commit
+- [x] Make first GitHub commit
 
 ## Phase 02 — Design System
 
