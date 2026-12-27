@@ -1,0 +1,188 @@
+
+/* ========================================
+   SHANKLABS — TYPOGRAPHY SYSTEM
+   ======================================== */
+
+:root {
+  /* Fluid Display Sizes */
+
+  --type-display-xl: clamp(
+    3rem,
+    calc(1.6667rem + 5.9259vw),
+    7rem
+  );
+
+  --type-display: clamp(
+    2.5rem,
+    calc(1.6667rem + 3.7037vw),
+    5rem
+  );
+
+  /* Fluid Heading Sizes */
+
+  --type-h1: clamp(
+    2.25rem,
+    calc(1.6667rem + 2.5926vw),
+    4rem
+  );
+
+  --type-h2: clamp(
+    1.75rem,
+    calc(1.3333rem + 1.8519vw),
+    3rem
+  );
+
+  --type-h3: clamp(
+    1.5rem,
+    calc(1.25rem + 1.1111vw),
+    2.25rem
+  );
+
+  --type-h4: clamp(
+    1.25rem,
+    calc(1.0833rem + 0.7407vw),
+    1.75rem
+  );
+
+  --type-h5: clamp(
+    1.125rem,
+    calc(1.0417rem + 0.3704vw),
+    1.375rem
+  );
+
+  --type-h6: clamp(
+    1rem,
+    calc(0.9583rem + 0.1852vw),
+    1.125rem
+  );
+
+  /* Body Sizes */
+
+  --type-lead: clamp(
+    1.125rem,
+    calc(1.0417rem + 0.3704vw),
+    1.375rem
+  );
+
+  --type-body-lg: clamp(
+    1rem,
+    calc(0.9583rem + 0.1852vw),
+    1.125rem
+  );
+
+  --type-body: 1rem;
+  --type-body-sm: 0.875rem;
+  --type-caption: 0.75rem;
+  --type-overline: 0.75rem;
+
+  /* Font Weights */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  /* Line Heights */
+
+  --leading-display: 1.05;
+  --leading-heading: 1.2;
+  --leading-snug: 1.4;
+  --leading-body: 1.65;
+  --leading-relaxed: 1.8;
+
+  /* Letter Spacing */
+
+  --tracking-display: -0.04em;
+  --tracking-heading: -0.025em;
+  --tracking-body: 0em;
+  --tracking-label: 0.025em;
+  --tracking-overline: 0.14em;
+
+  /* Reading Width */
+
+  --measure-narrow: 45ch;
+  --measure-body: 65ch;
+  --measure-wide: 75ch;
+}
+
+/* ========================================
+   TAILWIND TYPOGRAPHY UTILITIES
+   ======================================== */
+
+@theme inline {
+  --text-display-xl: var(--type-display-xl);
+  --text-display-xl--line-height: var(--leading-display);
+  --text-display-xl--letter-spacing: var(--tracking-display);
+  --text-display-xl--font-weight: var(--weight-extrabold);
+
+  --text-display: var(--type-display);
+  --text-display--line-height: var(--leading-display);
+  --text-display--letter-spacing: var(--tracking-display);
+  --text-display--font-weight: var(--weight-extrabold);
+
+  --text-h1: var(--type-h1);
+  --text-h1--line-height: var(--leading-heading);
+  --text-h1--letter-spacing: var(--tracking-heading);
+  --text-h1--font-weight: var(--weight-extrabold);
+
+  --text-h2: var(--type-h2);
+  --text-h2--line-height: var(--leading-heading);
+  --text-h2--letter-spacing: var(--tracking-heading);
+  --text-h2--font-weight: var(--weight-bold);
+
+  --text-h3: var(--type-h3);
+  --text-h3--line-height: var(--leading-heading);
+  --text-h3--letter-spacing: var(--tracking-heading);
+  --text-h3--font-weight: var(--weight-bold);
+
+  --text-h4: var(--type-h4);
+  --text-h4--line-height: var(--leading-heading);
+  --text-h4--font-weight: var(--weight-bold);
+
+  --text-h5: var(--type-h5);
+  --text-h5--line-height: var(--leading-heading);
+  --text-h5--font-weight: var(--weight-semibold);
+
+  --text-h6: var(--type-h6);
+  --text-h6--line-height: var(--leading-heading);
+  --text-h6--font-weight: var(--weight-semibold);
+
+  --text-lead: var(--type-lead);
+  --text-lead--line-height: var(--leading-body);
+  --text-lead--font-weight: var(--weight-medium);
+
+  --text-body-lg: var(--type-body-lg);
+  --text-body-lg--line-height: var(--leading-body);
+
+  --text-body: var(--type-body);
+  --text-body--line-height: var(--leading-body);
+
+  --text-body-sm: var(--type-body-sm);
+  --text-body-sm--line-height: var(--leading-body);
+
+  --text-caption: var(--type-caption);
+  --text-caption--line-height: var(--leading-snug);
+  --text-caption--font-weight: var(--weight-medium);
+
+  --text-overline: var(--type-overline);
+  --text-overline--line-height: var(--leading-snug);
+  --text-overline--letter-spacing: var(--tracking-overline);
+  --text-overline--font-weight: var(--weight-bold);
+}
+
+/* ========================================
+   READING WIDTH UTILITIES
+   ======================================== */
+
+@utility measure-narrow {
+  max-width: var(--measure-narrow);
+}
+
+@utility measure-body {
+  max-width: var(--measure-body);
+}
+
+@utility measure-wide {
+  max-width: var(--measure-wide);
+}

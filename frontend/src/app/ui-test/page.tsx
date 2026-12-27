@@ -4,6 +4,7 @@ import { ArrowUpRight, Layers } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { TokenPreview } from "@/components/dev/token-preview";
+import { TypographyPreview } from "@/components/dev/typography-preview";
 
 import {
   Card,
@@ -153,8 +154,15 @@ export default function UITestPage() {
         </section>
         {/* Expanded Design Tokens */}
 
+{/* Token Preview */}
 <div className="border-t border-border pt-12">
   <TokenPreview />
+</div>
+
+{/* Typography and Layout System */}
+
+<div className="border-t border-border pt-12">
+  <TypographyPreview />
 </div>
 
         <footer className="border-t border-border pt-6 text-xs text-foreground-muted">

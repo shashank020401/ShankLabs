@@ -295,3 +295,103 @@ Verify changes in both visual themes.
 
 Audit contrast and interaction states before
 finalizing components.
+
+
+## Typography and Layout System
+
+### Official Typography
+
+- Arima Madurai: headings and display typography.
+- Mulish: body text and interface typography.
+- Fonts are locally bundled using Fontsource.
+
+### Typography Tokens
+
+Maintained in:
+
+    frontend/src/styles/typography.css
+
+Use fluid typography based on CSS clamp().
+
+Typography sizes use rem units and viewport-relative
+values to support responsive layouts and text scaling.
+
+### Typography Components
+
+    frontend/src/components/typography/
+
+Components:
+
+- Heading
+- Text
+
+Semantic HTML heading levels must remain independent
+of visual typography sizes.
+
+Use SectionHeading for consistent section introductions.
+
+### Layout Tokens
+
+Maintained in:
+
+    frontend/src/styles/layout.css
+
+The layout system extends the centralized design tokens
+defined in tokens.css.
+
+### Layout Components
+
+    frontend/src/components/layout/
+
+Components:
+
+- Container
+- Section
+- Stack
+- Grid
+
+Use reusable layout components instead of repeatedly
+defining page widths, gutters, and section spacing.
+
+### Container Widths
+
+- Small: 640px
+- Medium: 768px
+- Large: 1024px
+- Extra Large: 1280px
+- 2XL: 1440px
+
+The Container component includes gutters within its
+maximum width.
+
+### Spacing
+
+Use the existing 4px-based spacing scale.
+
+Use semantic spacing tokens for component gaps,
+card padding, page gutters, and section spacing.
+
+### Reading Width
+
+- Narrow: 45ch
+- Standard: 65ch
+- Wide: 75ch
+
+Choose reading widths according to content requirements.
+
+### Responsive Design
+
+Test layouts at mobile, tablet, laptop, and desktop
+viewport widths.
+
+Verify text wrapping, browser zoom, heading hierarchy,
+contrast, and the absence of unnecessary overflow.
+
+### Animation Integration
+
+Typography and layout primitives remain independent
+of animation behavior.
+
+Reusable animation components will enhance these
+primitives without compromising their semantics,
+accessibility, or server-rendering compatibility.

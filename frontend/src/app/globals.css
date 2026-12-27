@@ -1,8 +1,12 @@
-
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "../styles/tokens.css";
 @import "../styles/shadcn.css";
+@import "../styles/typography.css";
+@import "../styles/layout.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -228,6 +232,7 @@ html.light {
   color-scheme: light;
 }
 
+
 body {
   min-height: 100vh;
   margin: 0;
@@ -236,10 +241,13 @@ body {
   color: var(--foreground);
 
   font-family: var(--font-mulish), sans-serif;
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
 
 h1,
 h2,

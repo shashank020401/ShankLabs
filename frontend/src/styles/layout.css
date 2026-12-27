@@ -1,0 +1,76 @@
+
+/* ========================================
+   SHANKLABS — LAYOUT SYSTEM
+   ======================================== */
+
+:root {
+  /* Section Spacing */
+
+  --section-gap-compact: clamp(2rem, 4vw, 4rem);
+  --section-gap-standard: var(--section-gap);
+  --section-gap-spacious: clamp(5rem, 10vw, 10rem);
+
+  /* Content Spacing */
+
+  --stack-gap-sm: var(--space-2);
+  --stack-gap-md: var(--space-4);
+  --stack-gap-lg: var(--space-6);
+  --stack-gap-xl: var(--space-8);
+
+  /* Responsive Grid */
+
+  --layout-grid-gap: clamp(1rem, 3vw, 1.5rem);
+
+  /* Minimum Interactive Target */
+
+  --target-size: 2.75rem;
+}
+
+/* ========================================
+   TAILWIND LAYOUT UTILITIES
+   ======================================== */
+
+@theme inline {
+  --spacing-section-compact: var(--section-gap-compact);
+  --spacing-section-standard: var(--section-gap-standard);
+  --spacing-section-spacious: var(--section-gap-spacious);
+
+  --spacing-stack-sm: var(--stack-gap-sm);
+  --spacing-stack-md: var(--stack-gap-md);
+  --spacing-stack-lg: var(--stack-gap-lg);
+  --spacing-stack-xl: var(--stack-gap-xl);
+
+  --spacing-layout-grid: var(--layout-grid-gap);
+  --spacing-target: var(--target-size);
+}
+
+/* ========================================
+   PAGE CONTAINERS
+   ======================================== */
+
+@utility page-container {
+  width: 100%;
+  max-width: calc(
+    var(--container-xl) + var(--page-gutter) * 2
+  );
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+@utility content-container {
+  width: 100%;
+  max-width: calc(
+    var(--container-md) + var(--page-gutter) * 2
+  );
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+@utility wide-container {
+  width: 100%;
+  max-width: calc(
+    var(--container-2xl) + var(--page-gutter) * 2
+  );
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
