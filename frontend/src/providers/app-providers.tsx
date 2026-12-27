@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { MotionConfig } from "motion/react";
 
 import { ThemeProvider } from "@/providers/theme-provider";
+import { MOTION_TRANSITION } from "@/constants/motion";
 
 interface AppProvidersProps {
   children: ReactNode;
@@ -24,10 +25,7 @@ export function AppProviders({
     >
       <MotionConfig
         reducedMotion="user"
-        transition={{
-          duration: 0.25,
-          ease: [0.16, 1, 0.3, 1],
-        }}
+        transition={MOTION_TRANSITION.normal}
       >
         {children}
       </MotionConfig>

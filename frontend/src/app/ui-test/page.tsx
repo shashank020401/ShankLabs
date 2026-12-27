@@ -3,6 +3,7 @@ import { ArrowUpRight, Layers } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { TokenPreview } from "@/components/dev/token-preview";
 
 import {
   Card,
@@ -150,6 +151,11 @@ export default function UITestPage() {
             </CardFooter>
           </Card>
         </section>
+        {/* Expanded Design Tokens */}
+
+<div className="border-t border-border pt-12">
+  <TokenPreview />
+</div>
 
         <footer className="border-t border-border pt-6 text-xs text-foreground-muted">
           ShankLabs — Internal UI integration test.

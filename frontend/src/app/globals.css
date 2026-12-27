@@ -7,7 +7,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ========================================
-   SHANKLABS — TAILWIND THEME
+   TAILWIND DESIGN TOKEN INTEGRATION
    ======================================== */
 
 @theme inline {
@@ -16,34 +16,80 @@
   --font-heading: var(--font-arima-madurai);
   --font-sans: var(--font-mulish);
 
-  /* Brand Colors */
+  /* Brand */
 
   --color-brand-primary: var(--brand-primary);
   --color-brand-secondary: var(--brand-secondary);
   --color-brand-highlight: var(--brand-highlight);
   --color-brand-black: var(--brand-black);
 
-  /* Semantic Colors */
+  /* Surfaces */
 
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-surface-elevated: var(--surface-elevated);
+
+  /* Borders */
+
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-border-control: var(--border-control);
+
+  /* Typography Colors */
 
   --color-foreground: var(--foreground);
   --color-foreground-muted: var(--foreground-muted);
+  --color-foreground-subtle: var(--foreground-subtle);
+
+  /* Accent */
 
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-text: var(--accent-text);
-  --color-focus-ring: var(--focus-ring);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
 
-  /* Animation Easing */
+  --color-focus-ring: var(--focus-ring);
+  --color-overlay: var(--overlay);
+
+  /* Semantic Status Colors */
+
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-soft: var(--success-soft);
+
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-soft: var(--warning-soft);
+
+  --color-error: var(--error);
+  --color-error-foreground: var(--error-foreground);
+  --color-error-soft: var(--error-soft);
+
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-soft: var(--info-soft);
+
+  /* Semantic Spacing */
+
+  --spacing-component-gap: var(--component-gap);
+  --spacing-component-padding: var(--component-padding);
+  --spacing-card-padding: var(--card-padding);
+  --spacing-grid-gap: var(--grid-gap);
+  --spacing-page-gutter: var(--page-gutter);
+  --spacing-section-gap: var(--section-gap);
+
+  /* Easing */
 
   --ease-shank: var(--ease-premium);
+  --ease-shank-standard: var(--ease-standard);
+  --ease-shank-enter: var(--ease-enter);
+  --ease-shank-exit: var(--ease-exit);
 }
 
-/* Custom Transition Duration Utilities */
+/* ========================================
+   CUSTOM MOTION UTILITIES
+   ======================================== */
 
 @utility duration-fast {
   transition-duration: var(--duration-fast);
@@ -61,8 +107,116 @@
   transition-duration: var(--duration-enter);
 }
 
+@utility duration-complex {
+  transition-duration: var(--duration-complex);
+}
+
 /* ========================================
-   BASE STYLES
+   SHADOW UTILITIES
+   ======================================== */
+
+@utility shadow-shank-xs {
+  box-shadow: var(--shadow-xs);
+}
+
+@utility shadow-shank-sm {
+  box-shadow: var(--shadow-sm);
+}
+
+@utility shadow-shank-md {
+  box-shadow: var(--shadow-md);
+}
+
+@utility shadow-shank-lg {
+  box-shadow: var(--shadow-lg);
+}
+
+@utility shadow-shank-xl {
+  box-shadow: var(--shadow-xl);
+}
+
+@utility shadow-shank-2xl {
+  box-shadow: var(--shadow-2xl);
+}
+
+/* ========================================
+   GLOW UTILITIES
+   ======================================== */
+
+@utility glow-sm {
+  box-shadow: var(--glow-sm);
+}
+
+@utility glow-md {
+  box-shadow: var(--glow-md);
+}
+
+@utility glow-lg {
+  box-shadow: var(--glow-lg);
+}
+
+/* ========================================
+   GRADIENT UTILITIES
+   ======================================== */
+
+@utility bg-gradient-brand {
+  background-image: var(--gradient-brand);
+}
+
+@utility bg-gradient-highlight {
+  background-image: var(--gradient-highlight);
+}
+
+@utility bg-gradient-surface {
+  background-image: var(--gradient-surface);
+}
+
+@utility bg-gradient-spotlight {
+  background-image: var(--gradient-spotlight);
+}
+
+/* ========================================
+   Z-INDEX UTILITIES
+   ======================================== */
+
+@utility z-raised {
+  z-index: var(--z-raised);
+}
+
+@utility z-dropdown {
+  z-index: var(--z-dropdown);
+}
+
+@utility z-sticky {
+  z-index: var(--z-sticky);
+}
+
+@utility z-header {
+  z-index: var(--z-header);
+}
+
+@utility z-overlay {
+  z-index: var(--z-overlay);
+}
+
+@utility z-modal {
+  z-index: var(--z-modal);
+}
+
+@utility z-popover {
+  z-index: var(--z-popover);
+}
+
+@utility z-toast {
+  z-index: var(--z-toast);
+}
+
+@utility z-tooltip {
+  z-index: var(--z-tooltip);
+}
+
+/* ========================================
+   GLOBAL BASE STYLES
    ======================================== */
 
 html {
@@ -77,9 +231,12 @@ html.light {
 body {
   min-height: 100vh;
   margin: 0;
+
   background: var(--background);
   color: var(--foreground);
+
   font-family: var(--font-mulish), sans-serif;
+
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -93,30 +250,17 @@ h6 {
   font-family: var(--font-arima-madurai), serif;
 }
 
-/* Text Selection */
-
 ::selection {
   background: var(--brand-primary);
   color: var(--brand-black);
 }
-
-/* Keyboard Accessibility */
 
 :focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 4px;
 }
 
-/* Reduced Motion Accessibility */
-
 @media (prefers-reduced-motion: reduce) {
-  :root {
-    --duration-fast: 0ms;
-    --duration-normal: 0ms;
-    --duration-slow: 0ms;
-    --duration-enter: 0ms;
-  }
-
   html {
     scroll-behavior: auto;
   }

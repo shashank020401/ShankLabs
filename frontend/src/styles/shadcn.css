@@ -19,21 +19,14 @@
   --muted: var(--surface-elevated);
   --muted-foreground: var(--foreground-muted);
 
-  --destructive: #f87171;
-  --destructive-foreground: #000000;
+  --destructive: var(--error);
+  --destructive-foreground: var(--error-foreground);
 
-  --input: var(--border);
+  --input: var(--border-control);
   --ring: var(--focus-ring);
 
-  --radius: 0.75rem;
+  --radius: var(--radius-lg);
 }
-
-:root.light {
-  --destructive: #b91c1c;
-  --destructive-foreground: #ffffff;
-}
-
-/* Tailwind CSS v4 — Semantic Utilities */
 
 @theme inline {
   --color-primary: var(--primary);

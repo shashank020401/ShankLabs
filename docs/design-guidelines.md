@@ -209,3 +209,89 @@ Before completing any UI development phase:
 - Run a production build.
 - Update relevant documentation.
 - Commit completed work to Git.
+
+
+## Expanded Design Token System
+
+The centralized design token system is maintained in:
+
+    frontend/src/styles/tokens.css
+
+Supporting files:
+
+    frontend/src/styles/shadcn.css
+    frontend/src/app/globals.css
+    frontend/src/constants/motion.ts
+
+### Token Categories
+
+- Official brand colors
+- Theme-specific surfaces
+- Semantic text colors
+- Decorative and functional borders
+- Semantic status colors
+- Responsive spacing
+- Border radius
+- Elevation and shadows
+- Brand glow effects
+- Gradients
+- Backdrop blur
+- Animation durations
+- Animation easing
+- Interaction motion
+- Z-index layers
+- Layout dimensions
+
+### Color Rules
+
+Use primary brand colors for branded backgrounds.
+
+Use theme-aware accent-text tokens for standalone
+accent text, links, and meaningful accent icons.
+
+Use semantic status colors for success, warning,
+error, and informational feedback.
+
+Never communicate status through color alone.
+
+Use functional control borders where visual
+identification depends on the border.
+
+### Motion Rules
+
+CSS durations use milliseconds.
+
+Motion configuration durations use seconds.
+
+Keep CSS and TypeScript motion tokens synchronized.
+
+Respect reduced-motion preferences in both CSS
+and JavaScript animations.
+
+### Elevation Rules
+
+Prefer surface contrast and subtle borders in dark mode.
+
+Use soft neutral shadows in light mode.
+
+Reserve brand glow effects for intentional premium
+interactions.
+
+### Stacking Rules
+
+Use centralized z-index tokens instead of arbitrary
+large values.
+
+Account for stacking contexts and portal behavior.
+
+### Token Maintenance
+
+All future components must reuse existing tokens
+where appropriate.
+
+Introduce new tokens only when justified.
+
+Verify changes in both visual themes.
+
+Audit contrast and interaction states before
+finalizing components.
