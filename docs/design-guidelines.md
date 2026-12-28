@@ -484,3 +484,109 @@ within the internal /ui-test route.
 
 The showcase is a development resource and must
 not be exposed unintentionally in production.
+
+
+## Button and Badge System
+
+### Base Components
+
+    frontend/src/components/ui/button.tsx
+    frontend/src/components/ui/badge.tsx
+
+The base components preserve the shadcn/ui API
+while implementing the ShankLabs visual identity.
+
+### Shared Components
+
+    frontend/src/components/shared/action-button.tsx
+    frontend/src/components/shared/icon-button.tsx
+    frontend/src/components/shared/status-badge.tsx
+    frontend/src/components/shared/difficulty-badge.tsx
+
+### Button Variants
+
+- Default
+- Secondary
+- Outline
+- Ghost
+- Destructive
+- Link
+
+### Button Sizes
+
+- Small: minimum height 44px
+- Default: minimum height 44px
+- Large: minimum height 52px
+- Extra large: minimum height 60px
+- Standard icon button: 44px square
+
+### Interaction Standards
+
+- Fast transitions use centralized motion tokens.
+- Primary buttons use Electric Lime with black text.
+- Hover lift is subtle and pointer-aware.
+- Press feedback uses the centralized press scale.
+- Motion effects respect prefers-reduced-motion.
+- Disabled controls must not activate.
+
+### Loading States
+
+ActionButton provides loading indicators,
+custom loading text and duplicate-click prevention.
+
+Loading states must not imply successful completion.
+
+Parent features are responsible for operation results,
+error handling and accessible status announcements.
+
+### Icon Buttons
+
+Icon-only controls must have accessible names.
+
+Tooltips are supplementary and do not replace
+accessible labels.
+
+### Badge Variants
+
+- Default
+- Secondary
+- Outline
+- Destructive
+- Brand
+- Success
+- Warning
+- Error
+- Info
+- Neutral
+
+Badges are non-interactive by default.
+
+Semantic badges must communicate meaning through
+text, not color alone.
+
+### Status Badges
+
+StatusBadge centralizes common application statuses
+and their semantic colors and icons.
+
+### Difficulty Badges
+
+DifficultyBadge supports beginner, intermediate
+and advanced learning levels.
+
+### Accessibility
+
+All interactive controls must support keyboard
+navigation and visible focus indicators.
+
+Use native buttons for actions and native links
+for navigation.
+
+Avoid nested interactive elements.
+
+### Component Showcase
+
+Buttons and badges are demonstrated within /ui-test.
+
+Demonstration actions do not perform real downloads,
+deletions or other application operations.

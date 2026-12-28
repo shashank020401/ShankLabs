@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { TokenPreview } from "@/components/dev/token-preview";
 import { TypographyPreview } from "@/components/dev/typography-preview";
 import { AnimationPreview } from "@/components/dev/animation-preview";
+import { ButtonBadgePreview } from "@/components/dev/button-badge-preview";
 
 import {
   Card,
@@ -170,6 +171,12 @@ export default function UITestPage() {
 
 <div className="border-t border-border pt-12">
   <AnimationPreview />
+</div>
+
+{/* Premium Buttons and Badges */}
+
+<div className="border-t border-border pt-12">
+  <ButtonBadgePreview />
 </div>
 
         <footer className="border-t border-border pt-6 text-xs text-foreground-muted">

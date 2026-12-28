@@ -249,6 +249,51 @@ body {
 }
 
 
+/* =========================================
+   INTERACTION UTILITIES
+   ========================================= */
+
+@utility interaction-press {
+  @media (prefers-reduced-motion: no-preference) {
+    &:active:not(:disabled):not([aria-disabled="true"]) {
+      scale: var(--press-scale);
+    }
+  }
+}
+
+@utility interaction-lift {
+  @media (prefers-reduced-motion: no-preference) {
+    @media (hover: hover) and (pointer: fine) {
+      &:hover:not(:disabled):not([aria-disabled="true"]) {
+        translate: 0 -2px;
+      }
+    }
+  }
+}
+
+@utility interaction-glow {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled):not([aria-disabled="true"]) {
+      box-shadow: var(--glow-sm);
+    }
+  }
+}
+
+@utility interaction-transition {
+  transition-property:
+    color,
+    background-color,
+    border-color,
+    box-shadow,
+    opacity,
+    transform,
+    translate,
+    scale;
+
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-premium);
+}
+
 h1,
 h2,
 h3,
