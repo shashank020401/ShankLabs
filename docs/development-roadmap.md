@@ -23,15 +23,15 @@ accessibility, performance, and code quality standards.
 
 ## Phase 02 — Design System
 
-- Design tokens
-- shadcn/ui integration
-- UI primitives
-- Buttons and inputs
-- Cards and badges
-- Dialogs and menus
-- Loading and feedback components
-- Reusable animation components
-- Accessibility testing
+- [x] Design tokens
+- [x] shadcn/ui integration
+- [x] UI primitives
+- [x] Buttons and inputs
+- [x] Cards and badges
+- [x] Dialogs and menus
+- [x] Loading and feedback components
+- [x] Reusable animation components
+- [x] Accessibility testing
 
 ## Phase 03 — Global Layout
 

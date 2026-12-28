@@ -6,6 +6,7 @@ import { MotionConfig } from "motion/react";
 
 import { ThemeProvider } from "@/providers/theme-provider";
 import { MOTION_TRANSITION } from "@/constants/motion";
+import { createTransition } from "@/config/motion";
 
 interface AppProvidersProps {
   children: ReactNode;
@@ -23,12 +24,12 @@ export function AppProviders({
       disableTransitionOnChange
       storageKey="shanklabs-theme"
     >
-      <MotionConfig
-        reducedMotion="user"
-        transition={MOTION_TRANSITION.normal}
-      >
-        {children}
-      </MotionConfig>
+<MotionConfig
+  reducedMotion="user"
+  transition={createTransition("normal")}
+>
+  {children}
+</MotionConfig>
     </ThemeProvider>
   );
 }

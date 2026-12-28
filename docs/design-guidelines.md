@@ -395,3 +395,92 @@ of animation behavior.
 Reusable animation components will enhance these
 primitives without compromising their semantics,
 accessibility, or server-rendering compatibility.
+
+
+## Motion and Animation System
+
+### Motion Philosophy
+
+Animations must be intentional, responsive, accessible,
+and performance-conscious.
+
+Motion should communicate hierarchy, provide feedback,
+and improve the overall user experience.
+
+### Animation Technologies
+
+- Motion: primary animation library.
+- CSS: simple transitions and visual feedback.
+- GSAP: advanced timelines when justified.
+
+### Centralized Configuration
+
+    frontend/src/config/motion.ts
+
+The JavaScript motion configuration must remain
+synchronized with the centralized CSS motion tokens.
+
+### Official Durations
+
+- Fast: 150ms
+- Normal: 250ms
+- Slow: 400ms
+- Enter: 600ms
+
+### Official Easing
+
+    cubic-bezier(0.16, 1, 0.3, 1)
+
+### Reusable Animation Primitives
+
+    frontend/src/components/animations/
+
+- FadeIn
+- ScrollReveal
+- StaggerContainer
+- StaggerItem
+- ScaleIn
+- AnimatedText
+- MotionPressable
+
+StaggerItem must be used within StaggerContainer.
+
+MotionPressable renders a native button and must not
+contain another interactive button.
+
+### Accessibility
+
+All reusable animation primitives must respect
+prefers-reduced-motion.
+
+Content must remain readable and accessible when
+animations are disabled.
+
+Animated text must preserve its semantic meaning
+and accessible text representation.
+
+### Performance
+
+Prefer transform and opacity animations.
+
+Avoid unnecessary layout animations, excessive
+stagger delays, continuous decorative animations,
+and permanent will-change declarations.
+
+Test animations on mobile devices and under
+CPU throttling.
+
+### Scroll Animations
+
+Scroll reveals should animate once by default.
+
+Avoid hiding essential interactive content until
+an animation finishes.
+
+### Component Showcase
+
+Animation primitives are demonstrated and tested
+within the internal /ui-test route.
+
+The showcase is a development resource and must
+not be exposed unintentionally in production.
