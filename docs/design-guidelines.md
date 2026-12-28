@@ -590,3 +590,101 @@ Buttons and badges are demonstrated within /ui-test.
 
 Demonstration actions do not perform real downloads,
 deletions or other application operations.
+
+
+## Form Component System
+
+### Technologies
+
+- React Hook Form: form state management.
+- Zod: schema-based validation.
+- Hook Form Resolvers: validation integration.
+- Radix UI: accessible interactive primitives.
+
+### Centralized Form Styling
+
+    frontend/src/lib/form-styles.ts
+
+Form controls use centralized design tokens
+for colors, borders, typography and transitions.
+
+### Base Controls
+
+- Input
+- Textarea
+- Label
+- Checkbox
+- RadioGroup
+- Switch
+- Select
+
+### Shared Form Components
+
+    frontend/src/components/forms/
+
+- FormField
+- InputWithIcon
+- PasswordInput
+- SearchInput
+- CharacterCounter
+- CheckboxField
+- SwitchField
+
+### Accessibility
+
+Every form control must have an accessible name.
+
+Labels, descriptions and validation errors must
+be associated with their respective controls.
+
+Use aria-invalid to communicate invalid states.
+
+Validation must not rely on color alone.
+
+Prefer comfortable 44px interaction targets.
+
+All controls must support keyboard interaction
+and visible focus indicators.
+
+### Validation
+
+Use Zod schemas for frontend validation.
+
+Use React Hook Form for managing values,
+validation errors and submission state.
+
+Use Controller for controlled Radix components.
+
+Frontend validation does not replace server-side
+validation, authorization or security checks.
+
+### Password Controls
+
+Support password managers and paste operations.
+
+Password visibility must be explicitly controlled
+by the user.
+
+Never log or unnecessarily persist credentials.
+
+### Submission Feedback
+
+Prevent duplicate submissions.
+
+Provide clear loading, success and error feedback.
+
+Never imply successful completion before an
+operation actually succeeds.
+
+### Motion
+
+Form transitions use centralized motion tokens.
+
+Respect prefers-reduced-motion.
+
+### Component Showcase
+
+Form components are demonstrated within /ui-test.
+
+Demonstration forms must not create accounts,
+store credentials or transmit submitted values.
