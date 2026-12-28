@@ -3,6 +3,7 @@
 @import "../styles/tokens.css";
 @import "../styles/shadcn.css";
 @import "../styles/typography.css";
+@import "../styles/surfaces.css";
 @import "../styles/layout.css";
 
 @custom-variant dark (&:where(.dark, .dark *));

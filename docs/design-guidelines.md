@@ -688,3 +688,96 @@ Form components are demonstrated within /ui-test.
 
 Demonstration forms must not create accounts,
 store credentials or transmit submitted values.
+
+
+## Surface and Card System
+
+### Architecture
+
+    frontend/src/components/surfaces/
+
+The surface system provides reusable foundations
+for content cards, interactive experiences,
+statistics and empty states.
+
+### Surface Variants
+
+- Default
+- Elevated
+- Outline
+- Subtle
+- Glass
+- Brand
+- Accent
+- Ghost
+
+### Shared Components
+
+- Surface
+- InteractiveCard
+- SpotlightCard
+- TiltCard
+- FeatureCard
+- StatCard
+- EmptyState
+
+### Design Specifications
+
+- Standard radius: 16px.
+- Large radius: 24px.
+- Standard padding: 24px.
+- Compact padding: 16px.
+- Spacious padding: 32px.
+- Standard hover lift: 4px.
+- Default maximum tilt: 5 degrees.
+- Spotlight radius: 260px.
+
+All colors, shadows, spacing and transition
+values use centralized design tokens.
+
+### Interaction Guidelines
+
+Use CSS for simple hover effects.
+
+Use Motion values for continuous tilt effects.
+
+Avoid React state updates on pointer movement.
+
+Spotlight and tilt effects are decorative and
+must not be required to understand content.
+
+Respect reduced-motion preferences.
+
+Do not apply expensive decorative effects
+indiscriminately to large card collections.
+
+### Accessibility
+
+Visual card containers are not buttons.
+
+Use semantic links and buttons for actions.
+
+Avoid nested interactive controls.
+
+Preserve keyboard focus indicators.
+
+Use appropriate semantic heading levels.
+
+Decorative icons and overlays must not
+interfere with assistive technologies.
+
+### Statistics
+
+Separate trend direction from sentiment.
+
+Use explicit labels and meaningful values.
+
+Do not rely solely on color to communicate trends.
+
+### Component Showcase
+
+All surface variants and shared card components
+are demonstrated within /ui-test.
+
+Showcase statistics and project information
+are fictional demonstration data.

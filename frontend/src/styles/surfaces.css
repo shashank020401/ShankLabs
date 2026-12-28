@@ -1,0 +1,54 @@
+
+@theme inline {
+  --spacing-surface-compact:
+    var(--surface-padding-compact);
+
+  --spacing-surface-standard:
+    var(--surface-padding-standard);
+
+  --spacing-surface-spacious:
+    var(--surface-padding-spacious);
+}
+
+@utility rounded-surface {
+  border-radius: var(--surface-radius);
+}
+
+@utility rounded-surface-large {
+  border-radius: var(--surface-radius-large);
+}
+
+@utility surface-transition {
+  transition-property:
+    transform,
+    translate,
+    scale,
+    border-color,
+    background-color,
+    box-shadow,
+    opacity;
+
+  transition-duration: var(--duration-normal);
+  transition-timing-function: var(--ease-premium);
+}
+
+@utility surface-spotlight {
+  background: radial-gradient(
+    var(--surface-spotlight-size)
+      circle at
+      var(--spotlight-x, 50%)
+      var(--spotlight-y, 50%),
+    var(--surface-spotlight-color),
+    transparent 75%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface-transition {
+    transition: none;
+  }
+
+  .surface-spotlight {
+    background: none;
+  }
+}

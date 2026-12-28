@@ -1,4 +1,3 @@
-
 import { ArrowUpRight, Layers } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -8,6 +7,7 @@ import { TypographyPreview } from "@/components/dev/typography-preview";
 import { AnimationPreview } from "@/components/dev/animation-preview";
 import { ButtonBadgePreview } from "@/components/dev/button-badge-preview";
 import { FormPreview } from "@/components/dev/form-preview";
+import { SurfacePreview } from "@/components/dev/surface-preview";
 
 import {
   Card,
@@ -25,7 +25,6 @@ export default function UITestPage() {
   return (
     <main className="min-h-dvh bg-background px-6 py-12 text-foreground sm:py-20">
       <div className="mx-auto max-w-4xl space-y-12">
-
         {/* Header */}
 
         <header className="flex items-start justify-between gap-4">
@@ -47,9 +46,7 @@ export default function UITestPage() {
         {/* Theme Preferences */}
 
         <section className="space-y-4">
-          <h2 className="text-2xl font-bold">
-            Appearance
-          </h2>
+          <h2 className="text-2xl font-bold">Appearance</h2>
 
           <ThemeSelector />
         </section>
@@ -57,36 +54,22 @@ export default function UITestPage() {
         {/* Button Variants */}
 
         <section className="space-y-4">
-          <h2 className="text-2xl font-bold">
-            Buttons
-          </h2>
+          <h2 className="text-2xl font-bold">Buttons</h2>
 
           <div className="flex flex-wrap items-center gap-3">
             <Button>Primary</Button>
 
-            <Button variant="secondary">
-              Secondary
-            </Button>
+            <Button variant="secondary">Secondary</Button>
 
-            <Button variant="outline">
-              Outline
-            </Button>
+            <Button variant="outline">Outline</Button>
 
-            <Button variant="ghost">
-              Ghost
-            </Button>
+            <Button variant="ghost">Ghost</Button>
 
-            <Button variant="destructive">
-              Destructive
-            </Button>
+            <Button variant="destructive">Destructive</Button>
 
-            <Button variant="link">
-              Link
-            </Button>
+            <Button variant="link">Link</Button>
 
-            <Button disabled>
-              Disabled
-            </Button>
+            <Button disabled>Disabled</Button>
 
             <Button size="icon" aria-label="Open preview">
               <ArrowUpRight aria-hidden="true" />
@@ -97,33 +80,23 @@ export default function UITestPage() {
         {/* Badge Variants */}
 
         <section className="space-y-4">
-          <h2 className="text-2xl font-bold">
-            Badges
-          </h2>
+          <h2 className="text-2xl font-bold">Badges</h2>
 
           <div className="flex flex-wrap gap-3">
             <Badge>Featured</Badge>
 
-            <Badge variant="secondary">
-              TypeScript
-            </Badge>
+            <Badge variant="secondary">TypeScript</Badge>
 
-            <Badge variant="outline">
-              Open Source
-            </Badge>
+            <Badge variant="outline">Open Source</Badge>
 
-            <Badge variant="destructive">
-              Error
-            </Badge>
+            <Badge variant="destructive">Error</Badge>
           </div>
         </section>
 
         {/* Card */}
 
         <section className="space-y-4">
-          <h2 className="text-2xl font-bold">
-            Cards
-          </h2>
+          <h2 className="text-2xl font-bold">Cards</h2>
 
           <Card className="max-w-sm">
             <CardHeader>
@@ -131,19 +104,15 @@ export default function UITestPage() {
                 <Layers size={24} aria-hidden="true" />
               </div>
 
-              <CardTitle>
-                Component Foundation
-              </CardTitle>
+              <CardTitle>Component Foundation</CardTitle>
 
-              <CardDescription>
-                ShankLabs Design System
-              </CardDescription>
+              <CardDescription>ShankLabs Design System</CardDescription>
             </CardHeader>
 
             <CardContent>
               <p className="text-sm leading-relaxed text-muted-foreground">
-                A unified foundation for building accessible,
-                beautiful and reusable interfaces.
+                A unified foundation for building accessible, beautiful and
+                reusable interfaces.
               </p>
             </CardContent>
 
@@ -157,39 +126,44 @@ export default function UITestPage() {
         </section>
         {/* Expanded Design Tokens */}
 
-{/* Token Preview */}
-<div className="border-t border-border pt-12">
-  <TokenPreview />
-</div>
+        {/* Token Preview */}
+        <div className="border-t border-border pt-12">
+          <TokenPreview />
+        </div>
 
-{/* Typography and Layout System */}
+        {/* Typography and Layout System */}
 
-<div className="border-t border-border pt-12">
-  <TypographyPreview />
-</div>
+        <div className="border-t border-border pt-12">
+          <TypographyPreview />
+        </div>
 
-{/* Animation System */}
+        {/* Animation System */}
 
-<div className="border-t border-border pt-12">
-  <AnimationPreview />
-</div>
+        <div className="border-t border-border pt-12">
+          <AnimationPreview />
+        </div>
 
-{/* Premium Buttons and Badges */}
+        {/* Premium Buttons and Badges */}
 
-<div className="border-t border-border pt-12">
-  <ButtonBadgePreview />
-</div>
+        <div className="border-t border-border pt-12">
+          <ButtonBadgePreview />
+        </div>
 
-{/* Form Component System */}
+        {/* Form Component System */}
 
-<div className="border-t border-border pt-12">
-  <FormPreview />
-</div>
+        <div className="border-t border-border pt-12">
+          <FormPreview />
+        </div>
+
+        {/* Surface Component System */}
+
+        <div className="border-t border-border pt-12">
+          <SurfacePreview />
+        </div>
 
         <footer className="border-t border-border pt-6 text-xs text-foreground-muted">
           ShankLabs — Internal UI integration test.
         </footer>
-
       </div>
     </main>
   );
