@@ -1,3 +1,4 @@
+
 /* ========================================
    SHANKLABS — CENTRAL DESIGN TOKENS
    ======================================== */
@@ -95,6 +96,44 @@
   --radius-4xl: 2.5rem;
   --radius-full: 9999px;
 
+  /* Surface System */
+
+  --surface-radius: var(--radius-xl);
+  --surface-radius-large: var(--radius-2xl);
+
+  --surface-padding-compact: var(--space-4);
+  --surface-padding-standard: var(--space-6);
+  --surface-padding-spacious: var(--space-8);
+
+  --surface-spotlight-size: 260px;
+  --surface-spotlight-color: rgb(204 255 0 / 12%);
+
+  --surface-tilt-perspective: 1000px;
+  --surface-hover-border: var(--accent-text);
+
+  /* Overlay System */
+
+  --dialog-radius: var(--radius-2xl);
+  --menu-radius: var(--radius-lg);
+  --tooltip-radius: var(--radius-md);
+
+  --dialog-padding: var(--space-6);
+  --menu-padding: var(--space-1);
+
+  --dialog-width-sm: 24rem;
+  --dialog-width-md: 32rem;
+  --dialog-width-lg: 42rem;
+  --dialog-width-xl: 56rem;
+
+  --sheet-width: 25rem;
+  --overlay-gutter: var(--space-4);
+
+  --overlay-enter-distance: 8px;
+  --overlay-enter-scale: 0.98;
+
+  --overlay-enter-duration: 250ms;
+  --overlay-exit-duration: 150ms;
+
   /* Border Widths */
 
   --border-width-default: 1px;
@@ -117,21 +156,29 @@
 
   /* Gradients */
 
-  --gradient-brand: linear-gradient(135deg,
-      var(--brand-primary),
-      var(--brand-secondary));
+  --gradient-brand: linear-gradient(
+    135deg,
+    var(--brand-primary),
+    var(--brand-secondary)
+  );
 
-  --gradient-highlight: linear-gradient(135deg,
-      var(--brand-primary),
-      var(--brand-highlight));
+  --gradient-highlight: linear-gradient(
+    135deg,
+    var(--brand-primary),
+    var(--brand-highlight)
+  );
 
-  --gradient-surface: linear-gradient(135deg,
-      var(--surface),
-      var(--surface-elevated));
+  --gradient-surface: linear-gradient(
+    135deg,
+    var(--surface),
+    var(--surface-elevated)
+  );
 
-  --gradient-spotlight: radial-gradient(circle,
-      rgb(204 255 0 / 12%),
-      transparent 70%);
+  --gradient-spotlight: radial-gradient(
+    circle,
+    rgb(204 255 0 / 12%),
+    transparent 70%
+  );
 
   /* Backdrop Blur */
 
@@ -246,9 +293,13 @@
   --glow-md: 0 0 24px rgb(82 112 0 / 12%);
   --glow-lg: 0 0 48px rgb(82 112 0 / 15%);
 
-  --gradient-spotlight: radial-gradient(circle,
-      rgb(204 255 0 / 16%),
-      transparent 70%);
+  --gradient-spotlight: radial-gradient(
+    circle,
+    rgb(204 255 0 / 16%),
+    transparent 70%
+  );
+
+  /* Light Theme Surface */
 
   --surface-spotlight-color: rgb(82 112 0 / 9%);
 }
@@ -259,6 +310,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   :root {
+    /* Global Motion */
+
     --duration-fast: 0ms;
     --duration-normal: 0ms;
     --duration-slow: 0ms;
@@ -271,20 +324,16 @@
     --motion-distance: 0px;
     --motion-stagger: 0ms;
 
-    /* Surface system */
+    /* Surface Motion */
 
-    --surface-radius: var(--radius-xl);
-    --surface-radius-large: var(--radius-2xl);
+    --surface-spotlight-color: transparent;
 
-    --surface-padding-compact: var(--space-4);
-    --surface-padding-standard: var(--space-6);
-    --surface-padding-spacious: var(--space-8);
+    /* Overlay Motion */
 
-    --surface-spotlight-size: 260px;
-    --surface-spotlight-color: rgb(204 255 0 / 12%);
+    --overlay-enter-distance: 0px;
+    --overlay-enter-scale: 1;
 
-    --surface-tilt-perspective: 1000px;
-    --surface-hover-border: var(--accent-text);
-
+    --overlay-enter-duration: 0ms;
+    --overlay-exit-duration: 0ms;
   }
 }

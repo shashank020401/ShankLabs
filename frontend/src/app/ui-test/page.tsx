@@ -8,6 +8,7 @@ import { AnimationPreview } from "@/components/dev/animation-preview";
 import { ButtonBadgePreview } from "@/components/dev/button-badge-preview";
 import { FormPreview } from "@/components/dev/form-preview";
 import { SurfacePreview } from "@/components/dev/surface-preview";
+import { OverlayPreview } from "@/components/dev/overlay-preview";
 
 import {
   Card,
@@ -159,6 +160,12 @@ export default function UITestPage() {
 
         <div className="border-t border-border pt-12">
           <SurfacePreview />
+        </div>
+
+        {/* Overlay Component System */}
+
+        <div className="border-t border-border pt-12">
+          <OverlayPreview />
         </div>
 
         <footer className="border-t border-border pt-6 text-xs text-foreground-muted">

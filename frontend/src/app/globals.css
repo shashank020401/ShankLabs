@@ -5,6 +5,7 @@
 @import "../styles/typography.css";
 @import "../styles/surfaces.css";
 @import "../styles/layout.css";
+@import "../styles/overlays.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 

@@ -781,3 +781,96 @@ are demonstrated within /ui-test.
 
 Showcase statistics and project information
 are fictional demonstration data.
+
+
+## Overlay and Interaction System
+
+### Architecture
+
+    frontend/src/components/ui/
+    frontend/src/components/overlays/
+
+Low-level overlay foundations use shadcn/ui
+and accessible Radix primitives.
+
+Higher-level ShankLabs components provide
+reusable interaction workflows.
+
+### Foundation Components
+
+- Dialog
+- AlertDialog
+- Sheet
+- DropdownMenu
+- Popover
+- Tooltip
+- Command
+
+### Composed Components
+
+- ConfirmDialog
+- ResponsiveDialog
+- CommandPalette
+
+### Design Specifications
+
+- Dialog radius: 24px.
+- Menu radius: 12px.
+- Tooltip radius: 8px.
+- Standard dialog padding: 24px.
+- Opening duration: 250ms.
+- Closing duration: 150ms.
+- Responsive dialog breakpoint: 768px.
+- Tooltip delay: 400ms.
+
+Use centralized theme, spacing, motion,
+shadow and z-index tokens.
+
+### Accessibility
+
+- Preserve modal focus trapping.
+- Restore focus after dismissal.
+- Provide accessible titles and descriptions.
+- Support keyboard navigation.
+- Respect reduced-motion preferences.
+- Preserve visible focus indicators.
+- Avoid unnecessary nested overlays.
+- Never place essential information
+  exclusively inside tooltips.
+
+### Confirmation Workflows
+
+Important actions require explicit confirmation.
+
+Asynchronous confirmation dialogs must
+prevent duplicate submissions, provide
+pending feedback, display failures and
+close only after successful completion.
+
+### Responsive Overlays
+
+Use centered dialogs on desktop and bottom
+sheets on mobile where appropriate.
+
+Keep important form state outside responsive
+presentation components.
+
+### Command Palette
+
+Support searchable actions and keyboard
+navigation.
+
+Use Ctrl + K on Windows and Command + K
+on macOS.
+
+Avoid overriding shortcuts in editable fields.
+
+Only one global command palette should
+register the application-wide shortcut.
+
+### Component Showcase
+
+All overlay foundations and composed
+components are demonstrated within /ui-test.
+
+Demonstration actions do not modify real data.

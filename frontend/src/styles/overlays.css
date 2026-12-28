@@ -1,0 +1,159 @@
+
+/* ========================================
+   SHANKLABS — OVERLAY SYSTEM
+   ======================================== */
+
+/* Overlay Radius Utilities */
+
+@utility rounded-dialog {
+  border-radius: var(--dialog-radius);
+}
+
+@utility rounded-menu {
+  border-radius: var(--menu-radius);
+}
+
+@utility rounded-tooltip {
+  border-radius: var(--tooltip-radius);
+}
+
+/* ========================================
+   OVERLAY ANIMATIONS
+   ======================================== */
+
+@keyframes shank-overlay-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes shank-overlay-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes shank-panel-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--overlay-enter-distance);
+    scale: var(--overlay-enter-scale);
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes shank-panel-out {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+
+  to {
+    opacity: 0;
+    scale: var(--overlay-enter-scale);
+  }
+}
+
+/* Centered Dialog Animation
+   Uses scale only to preserve centering transforms. */
+
+@keyframes shank-dialog-in {
+  from {
+    opacity: 0;
+    scale: var(--overlay-enter-scale);
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* ========================================
+   OVERLAY UTILITIES
+   ======================================== */
+
+@utility overlay-backdrop {
+  background-color: var(--overlay);
+
+  &[data-state="open"] {
+    animation:
+      shank-overlay-in
+      var(--overlay-enter-duration)
+      var(--ease-premium)
+      both;
+  }
+
+  &[data-state="closed"] {
+    animation:
+      shank-overlay-out
+      var(--overlay-exit-duration)
+      var(--ease-premium)
+      both;
+  }
+}
+
+/* General Overlay Panel */
+
+@utility overlay-panel {
+  &[data-state="open"] {
+    animation:
+      shank-panel-in
+      var(--overlay-enter-duration)
+      var(--ease-premium)
+      both;
+  }
+
+  &[data-state="closed"] {
+    animation:
+      shank-panel-out
+      var(--overlay-exit-duration)
+      var(--ease-premium)
+      both;
+  }
+}
+
+/* Centered Dialog Panel */
+
+@utility overlay-dialog {
+  &[data-state="open"] {
+    animation:
+      shank-dialog-in
+      var(--overlay-enter-duration)
+      var(--ease-premium)
+      both;
+  }
+
+  &[data-state="closed"] {
+    animation:
+      shank-panel-out
+      var(--overlay-exit-duration)
+      var(--ease-premium)
+      both;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay-backdrop,
+  .overlay-panel,
+  .overlay-dialog {
+    animation: none !important;
+  }
+}

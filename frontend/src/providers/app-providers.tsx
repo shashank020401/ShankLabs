@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { MotionConfig } from "motion/react";
 
 import { ThemeProvider } from "@/providers/theme-provider";
-import { MOTION_TRANSITION } from "@/constants/motion";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { createTransition } from "@/config/motion";
 
 interface AppProvidersProps {
@@ -24,12 +24,14 @@ export function AppProviders({
       disableTransitionOnChange
       storageKey="shanklabs-theme"
     >
-<MotionConfig
-  reducedMotion="user"
-  transition={createTransition("normal")}
->
-  {children}
-</MotionConfig>
+      <MotionConfig
+        reducedMotion="user"
+        transition={createTransition("normal")}
+      >
+        <TooltipProvider delayDuration={400}>
+          {children}
+        </TooltipProvider>
+      </MotionConfig>
     </ThemeProvider>
   );
 }
