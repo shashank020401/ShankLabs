@@ -1,0 +1,53 @@
+
+@keyframes shank-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shank-skeleton {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@utility animate-shank-spin {
+  animation: shank-spin
+    var(--spinner-duration)
+    linear infinite;
+}
+
+@utility animate-shank-skeleton {
+  animation: shank-skeleton
+    var(--skeleton-duration)
+    var(--ease-premium) infinite;
+}
+
+@utility feedback-skeleton {
+  background-color: var(--skeleton-background);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-shank-spin,
+  .animate-shank-skeleton {
+    animation: none !important;
+  }
+}
+
+[data-sonner-toaster] {
+  font-family: var(--font-mulish), sans-serif;
+  z-index: var(--z-toast);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-sonner-toast],
+  [data-sonner-toast] * {
+    animation-duration: 0ms !important;
+    transition-duration: 0ms !important;
+  }
+}

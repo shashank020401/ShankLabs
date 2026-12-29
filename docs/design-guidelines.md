@@ -874,3 +874,82 @@ All overlay foundations and composed
 components are demonstrated within /ui-test.
 
 Demonstration actions do not modify real data.
+
+
+## Loading and Feedback System
+
+### Architecture
+
+    frontend/src/components/feedback/
+    frontend/src/components/ui/
+    frontend/src/lib/notifications.ts
+    frontend/src/styles/feedback.css
+
+### Loading Components
+
+- Skeleton
+- Spinner
+- BrandLoader
+- LoadingState
+- LoadingOverlay
+- CardSkeleton
+- CardGridSkeleton
+
+### Feedback Components
+
+- ProgressBar
+- InlineAlert
+- Toast notifications
+- ErrorState
+
+### Design Standards
+
+- Use centralized semantic color tokens.
+- Support dark, light and system themes.
+- Use consistent spacing and typography.
+- Preserve responsive layouts.
+- Respect reduced-motion preferences.
+- Use skeletons that match final content dimensions.
+
+### Loading Behavior
+
+Use skeletons for predictable content layouts.
+Use spinners for compact indeterminate operations.
+Use progress bars only for measurable progress.
+Avoid unnecessary full-screen loading experiences.
+
+### Notifications
+
+Use Sonner as the global toast system.
+
+- Default duration: 5000ms.
+- Maximum visible notifications: 3.
+- Default position: bottom-right.
+- Support success, error, warning and information.
+- Support asynchronous promise notifications.
+
+Use persistent inline feedback for important
+messages that require further action.
+
+### Accessibility
+
+- Communicate loading states using accessible labels.
+- Hide decorative loading indicators from screen readers.
+- Prevent duplicate announcements.
+- Preserve keyboard focus.
+- Never communicate status through color alone.
+- Disable nonessential animations for reduced motion.
+
+### Error Handling
+
+Provide understandable error messages.
+Offer retry actions where appropriate.
+Never expose sensitive implementation details.
+Do not report successful operations before completion.
+
+### Component Showcase
+
+All loading and feedback components are
+demonstrated within /ui-test.
+
+Showcase operations use simulated data.

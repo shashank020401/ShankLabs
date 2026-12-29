@@ -6,6 +6,7 @@ import { MotionConfig } from "motion/react";
 
 import { ThemeProvider } from "@/providers/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { Toaster } from "@/components/ui/sonner";
 import { createTransition } from "@/config/motion";
 
 interface AppProvidersProps {
@@ -30,6 +31,7 @@ export function AppProviders({
       >
         <TooltipProvider delayDuration={400}>
           {children}
+          <Toaster />
         </TooltipProvider>
       </MotionConfig>
     </ThemeProvider>
